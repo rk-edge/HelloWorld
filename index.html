@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MECH ASSAULT — FPS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Main Menu Screen -->
+    <div id="main-menu" class="screen active">
+        <div class="menu-bg"></div>
+        <div class="menu-content">
+            <h1 class="game-title">MECH<span class="highlight">ASSAULT</span></h1>
+            <p class="subtitle">TACTICAL COMBAT OPERATIONS</p>
+            <div class="menu-buttons">
+                <button id="btn-new-game" class="menu-btn primary">NEW GAME</button>
+                <button id="btn-level-select" class="menu-btn">LEVEL SELECT</button>
+                <button id="btn-controls" class="menu-btn">CONTROLS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Select Screen -->
+    <div id="level-select" class="screen">
+        <div class="menu-bg"></div>
+        <div class="menu-content">
+            <h2>SELECT MISSION</h2>
+            <div class="level-cards">
+                <div class="level-card" data-level="1">
+                    <div class="level-preview level1-preview"></div>
+                    <h3>LEVEL 1</h3>
+                    <p>MILITARY BASE</p>
+                    <span class="difficulty">EASY</span>
+                </div>
+                <div class="level-card locked" data-level="2">
+                    <div class="level-preview level2-preview"></div>
+                    <h3>LEVEL 2</h3>
+                    <p>URBAN RUINS</p>
+                    <span class="difficulty">MEDIUM</span>
+                </div>
+                <div class="level-card locked" data-level="3">
+                    <div class="level-preview level3-preview"></div>
+                    <h3>LEVEL 3</h3>
+                    <p>ALIEN FORTRESS</p>
+                    <span class="difficulty">HARD</span>
+                </div>
+            </div>
+            <button id="btn-back-menu" class="menu-btn">BACK</button>
+        </div>
+    </div>
+
+    <!-- Controls Screen -->
+    <div id="controls-screen" class="screen">
+        <div class="menu-bg"></div>
+        <div class="menu-content">
+            <h2>CONTROLS</h2>
+            <div class="controls-list">
+                <div class="control-row"><span class="key">W A S D</span><span>Move</span></div>
+                <div class="control-row"><span class="key">MOUSE</span><span>Look Around</span></div>
+                <div class="control-row"><span class="key">LEFT CLICK</span><span>Shoot</span></div>
+                <div class="control-row"><span class="key">R</span><span>Reload</span></div>
+                <div class="control-row"><span class="key">SPACE</span><span>Jump</span></div>
+                <div class="control-row"><span class="key">SHIFT</span><span>Sprint</span></div>
+                <div class="control-row"><span class="key">1 2 3</span><span>Switch Weapon</span></div>
+                <div class="control-row"><span class="key">ESC</span><span>Pause</span></div>
+            </div>
+            <button id="btn-back-controls" class="menu-btn">BACK</button>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="screen">
+        <div class="menu-bg"></div>
+        <div class="loading-content">
+            <h2>LOADING MISSION</h2>
+            <div class="loading-bar-container">
+                <div id="loading-bar" class="loading-bar"></div>
+            </div>
+            <p id="loading-text">Initializing...</p>
+        </div>
+    </div>
+
+    <!-- Game Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud" class="hidden">
+        <!-- Crosshair -->
+        <div id="crosshair">
+            <div class="cross-h"></div>
+            <div class="cross-v"></div>
+            <div class="cross-dot"></div>
+        </div>
+
+        <!-- Health Bar -->
+        <div id="health-container" class="hud-element">
+            <div class="hud-icon">&#x2764;</div>
+            <div class="bar-outer">
+                <div id="health-bar" class="bar-inner health"></div>
+            </div>
+            <span id="health-text">100</span>
+        </div>
+
+        <!-- Ammo -->
+        <div id="ammo-container" class="hud-element">
+            <div class="ammo-display">
+                <span id="ammo-current">30</span>
+                <span class="ammo-separator">/</span>
+                <span id="ammo-reserve">90</span>
+            </div>
+            <div id="weapon-name">RIFLE</div>
+        </div>
+
+        <!-- Score -->
+        <div id="score-container" class="hud-element">
+            <span class="score-label">SCORE</span>
+            <span id="score-value">0</span>
+        </div>
+
+        <!-- Minimap -->
+        <div id="minimap-container">
+            <canvas id="minimap-canvas" width="180" height="180"></canvas>
+        </div>
+
+        <!-- Wave / Objective -->
+        <div id="objective-container" class="hud-element">
+            <span id="objective-text">Eliminate all hostiles</span>
+        </div>
+
+        <!-- Damage overlay -->
+        <div id="damage-overlay"></div>
+
+        <!-- Hit marker -->
+        <div id="hit-marker" class="hidden">
+            <div class="hit-line tl"></div>
+            <div class="hit-line tr"></div>
+            <div class="hit-line bl"></div>
+            <div class="hit-line br"></div>
+        </div>
+
+        <!-- Kill feed -->
+        <div id="kill-feed"></div>
+
+        <!-- Weapon slots -->
+        <div id="weapon-slots">
+            <div class="weapon-slot active" data-slot="1">
+                <span class="slot-num">1</span>
+                <span class="slot-name">PISTOL</span>
+            </div>
+            <div class="weapon-slot" data-slot="2">
+                <span class="slot-num">2</span>
+                <span class="slot-name">SHOTGUN</span>
+            </div>
+            <div class="weapon-slot" data-slot="3">
+                <span class="slot-num">3</span>
+                <span class="slot-name">RIFLE</span>
+            </div>
+            <div class="weapon-slot" data-slot="4">
+                <span class="slot-num">4</span>
+                <span class="slot-name">CHAINSAW</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pause-screen" class="screen">
+        <div class="pause-overlay"></div>
+        <div class="menu-content">
+            <h2>PAUSED</h2>
+            <div class="menu-buttons">
+                <button id="btn-resume" class="menu-btn primary">RESUME</button>
+                <button id="btn-restart" class="menu-btn">RESTART LEVEL</button>
+                <button id="btn-quit" class="menu-btn">QUIT TO MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen">
+        <div class="menu-bg"></div>
+        <div class="menu-content">
+            <h2 class="gameover-title">MISSION FAILED</h2>
+            <p id="gameover-score">Score: 0</p>
+            <div class="menu-buttons">
+                <button id="btn-retry" class="menu-btn primary">RETRY</button>
+                <button id="btn-gameover-quit" class="menu-btn">QUIT TO MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victory-screen" class="screen">
+        <div class="menu-bg victory-bg"></div>
+        <div class="menu-content">
+            <h2 class="victory-title">MISSION COMPLETE</h2>
+            <div id="victory-stats">
+                <p>Score: <span id="victory-score">0</span></p>
+                <p>Enemies Eliminated: <span id="victory-kills">0</span></p>
+                <p>Accuracy: <span id="victory-accuracy">0%</span></p>
+                <p>Time: <span id="victory-time">0:00</span></p>
+            </div>
+            <div class="menu-buttons">
+                <button id="btn-next-level" class="menu-btn primary">NEXT MISSION</button>
+                <button id="btn-victory-menu" class="menu-btn">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/weapons.js"></script>
+    <script src="js/enemies.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
